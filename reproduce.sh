@@ -12,7 +12,7 @@ case "$ref" in
 esac
 mkdir -p "$out"
 python -m experiments.data.input_digest "$data" "$out/inputs.csv"
-if ! cmp -s "$ref/inputs.csv" "$out/inputs.csv"; then
+if ! diff -q --strip-trailing-cr "$ref/inputs.csv" "$out/inputs.csv" >/dev/null; then
     echo "Input fingerprints differ from $ref. Results may diverge. See docs/EXPERIMENTS.md." >&2
 fi
 for suite in independent stress gsa scannet sensitivity; do

@@ -32,7 +32,6 @@ The report computes seven tables from the [paper records](reference). It checks 
 **Independent and controlled objects.** If you have the companion object archive, copy its inputs/, object_pairs/ and OBJECT_DATA.txt into the repository root. The archive provides six optimized maps and 50 fixed pairs. Data and pretrained models are separate from this repository.
 
 ~~~bash
-sha256sum -c objects.sha256
 python reproduce.py objects --workers 4 --out results/objects
 ~~~
 

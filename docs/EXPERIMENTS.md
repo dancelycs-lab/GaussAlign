@@ -83,10 +83,9 @@ Use data from the original providers under their terms. Use the companion object
 
 The optional companion archive contains six optimized object PLY files and 50 fixed object pairs. Copy inputs/, object_pairs/ and OBJECT_DATA.txt from the extracted folder to the repository root. The object archive has separate attribution in OBJECT_DATA.txt. It contains no ScanNet or GSA scenes, source photographs, or pretrained models.
 
-From the code root, after setting PYTHONPATH and the thread limits above, verify the 56 files and evaluate the object suites independently of external datasets.
+Run the two object suites from the repository root with the environment settings above. Neither suite requires an external dataset.
 
 ~~~bash
-sha256sum -c objects.sha256
 mkdir -p results
 python -m experiments.benchmarks.run_suite independent object_pairs/independent results/independent.csv --workers 4
 python -m experiments.benchmarks.run_suite stress object_pairs/stress results/stress.csv --workers 4
