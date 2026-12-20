@@ -1,0 +1,31 @@
+benchmark:
+  scenes:
+    lego: inputs/lego/point_cloud.ply
+    robot: inputs/robot_scene/point_cloud.ply
+  overlaps: [0.3, 0.5, 0.7]
+  seeds: [11, 23, 37, 51, 79]
+  max_points: 3500
+  outlier_ratio: 0.08
+  position_noise_ratio: 0.08
+  attribute_noise: 0.025
+  max_rotation_deg: 180
+  scale_range: [0.7, 1.45]
+
+evaluation:
+  success_rotation_deg: 5.0
+  success_translation: 0.05
+  success_scale_percent: 5.0
+
+methods:
+  - icp
+  - fpfh_ransac
+  - geometry_ransac
+  - ours_single_scale
+  - ours_no_color
+  - ours_no_opacity
+  - ours_no_covariance
+  - ours_no_compatibility
+  - ours_no_hough
+  - ours_no_gaussian_refine
+  - ours_ungated
+  - ours
